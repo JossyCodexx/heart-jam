@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>HeatJam | Features</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0b0d12; color: #eef2ff; line-height: 1.5; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1e26; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            padding: 0.7rem 1.5rem; background: rgba(11, 13, 18, 0.95); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(249, 115, 22, 0.25); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #f97316, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; cursor: pointer; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; list-style: none; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; font-size: 0.8rem; cursor: pointer; transition: 0.2s; padding: 0.25rem 0.5rem; }
+        .nav-links a:hover { color: #f97316; }
+        .btn-outline { border: 1px solid #f97316; background: transparent; padding: 0.25rem 0.8rem; border-radius: 40px; color: #f97316; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.8rem; text-decoration: none; display: inline-block; }
+        .btn-outline:hover { background: #f97316; color: #0b0d12; }
+        .btn-solid-nav { background: #f97316; border: none; padding: 0.25rem 0.8rem; border-radius: 40px; color: #0b0d12; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 0.8rem; text-decoration: none; display: inline-block; }
+        .btn-solid-nav:hover { background: #fd9f4a; transform: scale(1.03); }
+
+        /* ─── HAMBURGER ─── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 2.5px;
+            background: #eef2ff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+        /* ─── MOBILE MENU ─── */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: rgba(11, 13, 18, 0.98);
+            padding: 0.8rem 1.5rem 1.2rem;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.2);
+            gap: 0.2rem;
+            width: 100%;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: 0.2s;
+        }
+        .mobile-menu a:hover { color: #f97316; padding-left: 0.8rem; }
+        .mobile-menu .btn-mobile-outline {
+            border: 1px solid #f97316;
+            background: transparent;
+            padding: 0.4rem;
+            border-radius: 40px;
+            color: #f97316;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 0.2rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .mobile-menu .btn-mobile-solid {
+            background: #f97316;
+            border: none;
+            padding: 0.4rem;
+            border-radius: 40px;
+            color: #0b0d12;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 0.2rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .mobile-menu .btn-mobile-solid:hover { background: #fd9f4a; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+        /* ── HERO SECTION ── */
+        .features-hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1rem 0 1.5rem;
+            border-bottom: 1px solid #1a1e26;
+            margin-bottom: 1.5rem;
+        }
+        .features-hero-left { flex: 1; min-width: 240px; }
+        .features-hero-left h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.15; background: linear-gradient(to right, #fff, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .features-hero-left .highlight { color: #f97316; }
+        .features-hero-left p { font-size: 0.95rem; color: #94a3b8; margin: 0.8rem 0 1.2rem; max-width: 480px; }
+        .features-hero-left .btn-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .btn-primary { background: #f97316; border: none; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 700; color: #0b0d12; cursor: pointer; transition: 0.25s; font-size: 0.85rem; text-decoration: none; display: inline-block; }
+        .btn-primary:hover { background: #fd9f4a; transform: scale(1.02); }
+        .btn-secondary { background: transparent; border: 1px solid #f97316; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; color: #f97316; cursor: pointer; transition: 0.25s; font-size: 0.85rem; text-decoration: none; display: inline-block; }
+        .btn-secondary:hover { background: #f97316; color: #0b0d12; }
+        .features-hero-right { flex: 1; min-width: 240px; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6); }
+        .features-hero-right img { width: 100%; height: auto; display: block; border-radius: 1.5rem; transition: transform 0.4s; }
+        .features-hero-right img:hover { transform: scale(1.02); }
+
+        /* ── FEATURES GRID ── */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+        .feature-card { background: #13171f; padding: 1.5rem; border-radius: 1.2rem; border: 1px solid #222630; transition: 0.3s; }
+        .feature-card:hover { border-color: #f97316; transform: translateY(-4px); }
+        .feature-card i { font-size: 2rem; color: #f97316; margin-bottom: 0.6rem; display: block; }
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .feature-card p { color: #94a3b8; line-height: 1.5; font-size: 0.85rem; }
+
+        /* ── CTA BANNER ── */
+        .cta-banner {
+            background: linear-gradient(145deg, #13171f, #0f121a);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            border: 1px solid #222630;
+        }
+        .cta-banner i { font-size: 2rem; color: #f97316; margin-bottom: 0.4rem; }
+        .cta-banner h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+        .cta-banner p { color: #94a3b8; max-width: 450px; margin: 0 auto 0.8rem; font-size: 0.85rem; }
+
+        /* ── FOOTER ── */
+        .footer { background: #06080c; border-top: 1px solid #1a1e26; padding: 2rem 1.5rem 1rem; margin-top: 2.5rem; }
+        .footer-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.2rem; }
+        .footer-col h4 { color: #eef2ff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.4rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.2rem; }
+        .footer-col ul li a { color: #6a7280; text-decoration: none; font-size: 0.75rem; transition: 0.2s; cursor: pointer; }
+        .footer-col ul li a:hover { color: #f97316; }
+        .footer-col p { color: #6a7280; font-size: 0.75rem; line-height: 1.4; }
+        .footer-social { display: flex; gap: 0.6rem; margin-top: 0.3rem; flex-wrap: wrap; }
+        .footer-social a { color: #6a7280; font-size: 1rem; transition: 0.2s; }
+        .footer-social a:hover { color: #f97316; }
+        .footer-bottom { max-width: 1440px; margin: 1rem auto 0; padding-top: 0.8rem; border-top: 1px solid #1a1e26; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .footer-bottom p { color: #4a5260; font-size: 0.7rem; }
+        .footer-bottom-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .footer-bottom-links a { color: #4a5260; text-decoration: none; font-size: 0.7rem; transition: 0.2s; cursor: pointer; }
+        .footer-bottom-links a:hover { color: #f97316; }
+
+        @media (max-width: 820px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .features-hero-left h1 { font-size: 2rem; }
+            .features-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .footer-inner { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .container { padding: 0.8rem; }
+            .features-hero-left h1 { font-size: 1.6rem; }
+            .features-hero { padding: 0.5rem 0 1rem; flex-direction: column; text-align: center; }
+            .features-hero-left p { max-width: 100%; }
+            .features-hero-left .btn-group { justify-content: center; }
+            .features-hero-left .btn-primary, .features-hero-left .btn-secondary { width: 100%; text-align: center; padding: 0.4rem; font-size: 0.8rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .mobile-menu { padding: 0.6rem 1rem 0.8rem; }
+            .mobile-menu a { font-size: 0.8rem; padding: 0.3rem 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar">
+        <div class="logo">heatjam🎧</div>
+
+        <!-- Desktop Nav -->
+        <ul class="nav-links" id="desktopNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="examples.html">Examples</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a class="btn-outline" href="tryfree.html">Try it Free</a></li>
+            <li><a class="btn-solid-nav" href="signin.html">Sign in</a></li>
+        </ul>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ─── MOBILE MENU ─── -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="features.html"><i class="fas fa-star"></i> Features</a>
+        <a href="examples.html"><i class="fas fa-users"></i> Examples</a>
+        <a href="pricing.html"><i class="fas fa-tag"></i> Pricing</a>
+        <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+        <a href="help.html"><i class="fas fa-question-circle"></i> Help</a>
+        <a class="btn-mobile-outline" href="tryfree.html"><i class="fas fa-gem"></i> Try it Free</a>
+        <a class="btn-mobile-solid" href="signin.html"><i class="fas fa-sign-in-alt"></i> Sign in</a>
+    </div>
+
+    <div class="container">
+
+        <!-- ═══ HERO SECTION ═══ -->
+        <div class="features-hero">
+            <div class="features-hero-left">
+                <h1>🔥 <span class="highlight">Powerful Features</span></h1>
+                <p>Everything you need to sell your music directly to fans. No middlemen, no unfair cuts — just you, your music, and 90% revenue share.</p>
+                <div class="btn-group">
+                    <a href="tryfree.html" class="btn-primary"><i class="fas fa-rocket"></i> Start Free Trial</a>
+                    <a href="pricing.html" class="btn-secondary"><i class="fas fa-tag"></i> View Pricing</a>
+                </div>
+            </div>
+            <div class="features-hero-right">
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=700&h=400&fit=crop" alt="Music production studio" loading="lazy" />
+            </div>
+        </div>
+
+        <!-- ═══ FEATURES GRID ═══ -->
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-cloud-upload-alt"></i><h3>Unlimited Uploads</h3><p>Upload audio (MP3, WAV, FLAC) &amp; video (MP4, MOV) — no caps, no limits.</p></div>
+            <div class="feature-card"><i class="fas fa-dollar-sign"></i><h3>Set Your Price</h3><p>From free downloads to premium pricing. Keep 90% after transaction fee.</p></div>
+            <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Real-time Analytics</h3><p>Track your sales, top tracks, and audience insights in real-time.</p></div>
+            <div class="feature-card"><i class="fas fa-download"></i><h3>Secure Downloads</h3><p>Time-limited, encrypted download links to protect your files.</p></div>
+            <div class="feature-card"><i class="fas fa-music"></i><h3>Built-in Media Player</h3><p>Fans can preview before they buy — drives more conversions.</p></div>
+            <div class="feature-card"><i class="fas fa-share-alt"></i><h3>Social Integration</h3><p>Share your storefront on Instagram, Twitter, TikTok, and more.</p></div>
+            <div class="feature-card"><i class="fas fa-headset"></i><h3>24/7 Support</h3><p>Our team is always here to help you with any questions or issues.</p></div>
+            <div class="feature-card"><i class="fas fa-mobile-alt"></i><h3>Mobile Friendly</h3><p>Your store works perfectly on all devices — phone, tablet, or desktop.</p></div>
+        </div>
+
+        <!-- ═══ CTA BANNER ═══ -->
+        <div class="cta-banner">
+            <i class="fas fa-gem"></i>
+            <h3>Ready to start selling?</h3>
+            <p>Join thousands of artists already earning on HeatJam.</p>
+            <a href="tryfree.html" class="btn-primary"><i class="fas fa-rocket"></i> Start Free Trial</a>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col"><h4>HeatJam</h4><p>Upload your music, set your price, and earn from every download.</p><div class="footer-social"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+            <div class="footer-col"><h4>Platform</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="examples.html">Success Stories</a></li><li><a href="help.html">Help Center</a></li></ul></div>
+            <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="blog.html">Blog</a></li><li><a href="tryfree.html">Free Trial</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookies</a></li><li><a href="#">DMCA</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 HeatJam. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a></div></div>
+    </footer>
+
+    <script>
+        // ─── HAMBURGER TOGGLE ───
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        window.toggleMenu = toggleMenu;
+    </script>
+</body>
+</html>
